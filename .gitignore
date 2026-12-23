@@ -43,3 +43,6 @@ test_scene.jpg
 test_scene_b64.txt
 check_db.py
 .claire/
+
+# Local Claude Code permissions file (machine-specific)
+settings.local.json
