@@ -18,7 +18,7 @@ import type { Node } from "reactflow";
 import type { SavedWorkflow } from "@/lib/workflowStore";
 import { useFrameStore } from "@/lib/frameStore";
 import { useAudioStore } from "@/lib/audioStore";
-import { INDUSTRIAL_TEMPLATES } from "@/lib/templates";
+import { INDUSTRIAL_TEMPLATES, SMART_DOORBELL_TEMPLATE } from "@/lib/templates";
 
 // ─── Helpers ───
 
@@ -345,7 +345,7 @@ export default function WorkflowPanel({
       <div className="px-3 py-1 border-b" style={{ borderColor: "#1e1e2e" }}>
         <p className="text-[9px] text-slate-500 uppercase font-bold tracking-widest px-1 py-2">Quickstarts</p>
         <button
-          onClick={() => onAddTemplate?.("doorbell")}
+          onClick={() => onAddTemplate?.(SMART_DOORBELL_TEMPLATE)}
           className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-[#4285F4] hover:bg-[#4285F4]/5 transition-all group"
         >
           <Shield size={14} className="text-slate-600 group-hover:text-[#4285F4]" />

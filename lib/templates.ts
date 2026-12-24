@@ -46,3 +46,21 @@ export const INDUSTRIAL_TEMPLATES = [
     ]
   }
 ];
+
+export const SMART_DOORBELL_TEMPLATE = {
+  id: "smart-doorbell",
+  name: "Smart Doorbell",
+  nodes: [
+    { id: "n1", type: "ipCamera", position: { x: 50, y: 200 }, data: {} },
+    { id: "n2", type: "detection", position: { x: 480, y: 200 }, data: { confidence: 65, interval: 3 } },
+    { id: "n3", type: "logic", position: { x: 900, y: 200 }, data: { conditions: [{ id: "1", operator: "contains", value: "person" }], mode: "any" } },
+    { id: "n4", type: "smsAction", position: { x: 1320, y: 100 }, data: { body: "Someone is at the door!" } },
+    { id: "n5", type: "discordAction", position: { x: 1320, y: 300 }, data: { message: "Person detected at entrance." } }
+  ],
+  edges: [
+    { id: "e1", source: "n1", target: "n2", sourceHandle: "frames", targetHandle: "camera" },
+    { id: "e2", source: "n2", target: "n3", sourceHandle: "match", targetHandle: "input" },
+    { id: "e3", source: "n3", target: "n4", sourceHandle: "match", targetHandle: "trigger" },
+    { id: "e4", source: "n3", target: "n5", sourceHandle: "match", targetHandle: "trigger" }
+  ]
+};
